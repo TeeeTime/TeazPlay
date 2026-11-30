@@ -6,10 +6,10 @@ on:
     branches: [main]
   workflow_call:
     inputs:
-      build-installer:
-        description: Also build the (unsigned) installer artifact
+      skip-installer:
+        description: Skip building the (unsigned) installer artifact
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -64,8 +64,9 @@ jobs:
   build:
     name: Build installer
     needs: test
-    # Skip when called from the release workflow with build-installer: false.
-    if: ${{ inputs.build-installer != false }}
+    # Skipped only when the release workflow calls CI (it builds the signed installer
+    # itself). On pull requests and pushes there are no inputs: !null is true, so it runs.
+    if: ${{ !inputs.skip-installer }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
