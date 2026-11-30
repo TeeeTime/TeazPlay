@@ -147,6 +147,7 @@ impl ViewerHub {
                 .min_inner_size(200.0, 200.0)
                 .fullscreen(fullscreen)
                 .background_color(tauri::window::Color(0, 0, 0, 255))
+                .theme(Some(tauri::Theme::Dark))
                 .focused(true)
                 .center()
                 .build();
@@ -205,6 +206,8 @@ impl ViewerHub {
                 .maximizable(false)
                 .minimizable(false)
                 .always_on_top(true)
+                .theme(Some(tauri::Theme::Dark))
+                .background_color(tauri::window::Color(0x15, 0x17, 0x1c, 255))
                 .focused(true)
                 .center()
                 .build();

@@ -9,9 +9,11 @@
   <body class="viewer">
     <canvas id="screen"></canvas>
     <div id="overlay" class="overlay">
-      <div class="spinner"></div>
-      <span id="overlayText">Waiting for video…</span>
-      <small>Double-click or press F11 for fullscreen</small>
+      <div class="overlay__panel">
+        <span id="overlayText" class="overlay__text">Waiting for video…</span>
+        <div class="spinner"></div>
+        <small class="overlay__hint">Double-click or press F11 for fullscreen</small>
+      </div>
     </div>
     <script type="module" src="./viewer.ts"></script>
   </body>
