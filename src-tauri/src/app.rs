@@ -174,6 +174,8 @@ pub fn show_settings(app: &AppHandle) {
             .title("TeazPlay Settings")
             .inner_size(560.0, 760.0)
             .min_inner_size(420.0, 480.0)
+            .theme(Some(tauri::Theme::Dark))
+            .background_color(tauri::window::Color(0x15, 0x17, 0x1c, 255))
             .center()
             .focused(true)
             .build();

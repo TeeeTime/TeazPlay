@@ -1,204 +1,400 @@
+/*
+ * TeazPlay styles: one dark theme, IBM Plex Sans, sharp corners, no emoji.
+ * The font is bundled (not loaded from Google Fonts) so the app works offline and the
+ * only internet connection stays the update check.
+ */
+
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-700.css";
+
+/* Tokens: the dark theme, the only theme TeazPlay uses. */
 :root {
-  color-scheme: light dark;
-  --bg: #f6f7f9;
-  --panel: #ffffff;
-  --text: #1b1d22;
-  --muted: #5f6672;
-  --border: #dde1e7;
-  --accent: #4f46e5;
-  --accent-text: #ffffff;
-  --ok: #15803d;
-  --warn: #b45309;
-  --error: #b91c1c;
-  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  font-size: 14px;
+  color-scheme: dark;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --transition-fast: 150ms ease;
+  --transition-medium: 250ms ease;
+  --font-sans:
+    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+
+  --color-bg: #15171c;
+  --color-surface: #1e2127;
+  --color-surface-hover: #262a32;
+  --color-surface-active: #2c313a;
+  --color-border: #2d313a;
+
+  --color-text-primary: #e9eaed;
+  --color-text-secondary: #9aa1ad;
+  --color-text-on-accent: #0b1020;
+
+  --color-accent: #5b8cff;
+  --color-accent-hover: #7aa0ff;
+
+  --color-status-good: #0ca30c;
+  --color-status-warning: #fab219;
+  --color-status-critical: #d03b3b;
+
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-shadow-strong: rgba(0, 0, 0, 0.55);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17181c;
-    --panel: #212329;
-    --text: #e9eaee;
-    --muted: #9aa0ab;
-    --border: #343741;
-    --accent: #818cf8;
-    --accent-text: #111827;
-    --ok: #4ade80;
-    --warn: #fbbf24;
-    --error: #f87171;
-  }
-}
+/* Base */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-}
-
-html,
-body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
 }
 
-/* ---------- Settings ---------- */
-
-.settings main {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 20px 20px 24px;
+html {
+  overscroll-behavior: none;
 }
 
-.settings header h1 {
-  margin: 0 0 4px;
-  font-size: 22px;
+body {
+  min-height: 100vh;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+strong {
   font-weight: 600;
-}
-
-.status {
-  margin: 0 0 16px;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--muted);
-  flex: none;
-}
-
-.status.ok::before {
-  background: var(--ok);
-}
-.status.active::before {
-  background: var(--accent);
-}
-.status.error {
-  color: var(--error);
-}
-.status.error::before {
-  background: var(--error);
-}
-
-section {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
-}
-
-section h2 {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  margin: 0 0 10px;
-}
-
-label {
-  display: block;
-  margin: 10px 0;
-}
-
-label > input[type="text"],
-label > input[type="password"],
-label > select {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  padding: 7px 9px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-}
-
-label.check,
-label.radio {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-label.check input,
-label.radio input {
-  margin-top: 2px;
-  accent-color: var(--accent);
-}
-
-.hint {
-  color: var(--muted);
-  font-size: 12.5px;
-  margin: 2px 0 0;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-button {
-  font: inherit;
-  padding: 7px 14px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  cursor: pointer;
-}
-
-button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.pending {
-  margin: -8px 0 16px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--warn) 15%, transparent);
-  color: var(--text);
-  font-size: 13px;
-}
-
-.message {
-  min-height: 1.4em;
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.message.error {
-  color: var(--error);
 }
 
 .hidden {
   display: none !important;
 }
 
+.hint {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Settings ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 20px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.topbar__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.topbar__page {
+  padding-left: 10px;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  border-left: 1px solid var(--color-border);
+}
+
+.settings main {
+  container-type: inline-size;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* State: a square swatch next to a text label, never color alone. */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.status::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--color-text-secondary);
+}
+
+.status.ok::before {
+  background: var(--color-status-good);
+}
+
+.status.active::before {
+  background: var(--color-accent);
+}
+
+.status.error::before {
+  background: var(--color-status-critical);
+}
+
+/* Notices: a colored mark on the left edge, normal text. */
+.pending,
+.message.error {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-status-warning);
+}
+
+.message.error {
+  border-left-color: var(--color-status-critical);
+}
+
+.message {
+  min-height: 1.5em;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.message.error {
+  color: var(--color-text-primary);
+}
+
+.panel {
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.panel + .panel {
+  margin-top: 16px;
+}
+
+.panel__title {
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+
+.form-row {
+  display: block;
+}
+
+.form-row + .form-row {
+  margin-top: 16px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.field:hover {
+  border-color: var(--color-text-secondary);
+}
+
+select.field {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+  /* Chevron (Lucide chevron-down) in --color-text-secondary. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa1ad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+select.field option {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+/* Checkboxes: square box, accent fill and check mark when on. */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.check input {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.check input:checked {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  /* Lucide check in --color-text-on-accent. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1020' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-size: 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Access mode: selectable cards. The radio itself
+   is visually hidden but stays focusable and keyboard-operable. */
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choice {
+  position: relative;
+  display: block;
+  padding: 12px 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.check .hint,
+.choice .hint {
+  display: block;
+}
+
+.choices + .form-row {
+  margin-top: 16px;
+}
+
+.choice__title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.btn:active:not(:disabled) {
+  background: var(--color-surface-active);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn:focus-visible,
+.field:focus-visible,
+.check input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.row .hint {
+  margin: 0;
+}
+
+@container (max-width: 480px) {
+  .settings main {
+    padding: 16px 12px 32px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
+
 /* ---------- Viewer ---------- */
 
 .viewer,
 .viewer body {
-  background: #000;
-  overflow: hidden;
   height: 100%;
+  overflow: hidden;
+  background: #000;
 }
 
 .viewer canvas {
@@ -219,61 +415,100 @@ button:disabled {
 .viewer .overlay {
   position: fixed;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.overlay__panel {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #d6d8de;
-  text-align: center;
-  pointer-events: none;
-  font-size: 18px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  gap: 12px;
+  max-width: 100%;
+  padding: 20px 28px;
+  background: rgba(30, 33, 39, 0.85); /* --color-surface, translucent */
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px var(--color-shadow-strong);
 }
 
-.viewer .overlay small {
-  color: #8b909a;
-  font-size: 13px;
+.overlay__text {
+  font-size: 1.05rem;
+  font-weight: 500;
 }
 
+.overlay__hint {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* Busy indicator: a sharp indeterminate bar instead of a round spinner. */
 .spinner {
-  width: 28px;
-  height: 28px;
-  border: 3px solid #444;
-  border-top-color: #ddd;
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
+  position: relative;
+  width: 160px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--color-border);
 }
 
-@keyframes spin {
+.spinner::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: var(--color-accent);
+  animation: slide 1.1s ease-in-out infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
   to {
-    transform: rotate(360deg);
+    transform: translateX(250%);
   }
 }
 
 /* ---------- Access code ---------- */
 
 .code body {
-  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  text-align: center;
+  gap: 16px;
+  height: 100vh;
+  min-height: 0;
   padding: 16px;
-}
-
-.code .digits {
-  font-size: 64px;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  font-variant-numeric: tabular-nums;
-  margin-right: -0.25em;
+  text-align: center;
 }
 
 .code p {
+  font-size: 0.9rem;
+}
+
+.code .hint {
   margin: 0;
-  color: var(--muted);
+}
+
+.digits {
+  display: flex;
+  gap: 10px;
+}
+
+.digits span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 80px;
+  font-size: 44px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-bottom: 2px solid var(--color-accent);
 }
