@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+# Never commit updater signing keys
+*.key
+*.key.pub
+src-tauri/tauri.release.conf.json
+src-tauri/tauri.azure-signing.conf.json
+
+# IntelliJ (shared run configurations live in .run/)
+.idea/
+*.iml
+
+# Locally built FFmpeg (scripts/build-ffmpeg.ps1)
+src-tauri/third_party/

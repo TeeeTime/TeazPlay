@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="settings">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeazPlay Settings</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body class="settings">
+    <main>
+      <header>
+        <h1>TeazPlay</h1>
+        <p id="status" class="status">Starting receiver…</p>
+        <p id="pending" class="pending hidden">
+          Some changes will apply when the current mirroring session ends.
+        </p>
+        <p id="message" class="message" role="status"></p>
+      </header>
+
+      <form id="form" autocomplete="off">
+        <section>
+          <h2>Receiver</h2>
+          <label>
+            Name shown on Apple devices
+            <input id="receiverName" type="text" maxlength="48" required />
+          </label>
+          <label>
+            Maximum video resolution
+            <select id="resolution">
+              <option value="720p">1280 × 720 (HD)</option>
+              <option value="1080p">1920 × 1080 (Full HD)</option>
+              <option value="1440p">2560 × 1440 (QHD)</option>
+              <option value="2160p">3840 × 2160 (4K, not supported by all devices)</option>
+            </select>
+          </label>
+          <label>
+            Maximum frame rate
+            <select id="maxFps">
+              <option value="30">30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </label>
+          <label id="audioDeviceRow">
+            Audio output
+            <select id="audioDevice"></select>
+          </label>
+          <label class="check">
+            <input id="fullscreenOnConnect" type="checkbox" />
+            <span>Open the mirrored screen in fullscreen</span>
+          </label>
+          <label class="check">
+            <input id="playAudio" type="checkbox" />
+            <span>
+              Play the device&#39;s sound on this PC
+              <p class="hint">The device&#39;s volume buttons control the volume.</p>
+            </span>
+          </label>
+        </section>
+
+        <section>
+          <h2>Who can connect</h2>
+          <label class="radio">
+            <input type="radio" name="accessMode" value="open" />
+            <span>Anyone on my network</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="accessMode" value="onscreenCode" />
+            <span>
+              Show a 4-digit code on this PC
+              <p class="hint">The device has to enter the code shown on screen, like on a TV.</p>
+            </span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="accessMode" value="password" />
+            <span>Require a password</span>
+          </label>
+          <label id="passwordRow">
+            Password
+            <input id="password" type="password" autocomplete="new-password" />
+          </label>
+        </section>
+
+        <section>
+          <h2>App</h2>
+          <label class="check">
+            <input id="autostart" type="checkbox" />
+            <span>Start TeazPlay when I sign in to Windows</span>
+          </label>
+          <label class="check">
+            <input id="autoUpdate" type="checkbox" />
+            <span>
+              Check for updates automatically
+              <p class="hint">Asks before installing anything.</p>
+            </span>
+          </label>
+          <div class="row">
+            <button type="button" id="checkUpdates">Check for updates now</button>
+            <span id="version" class="hint"></span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Privacy</h2>
+          <p class="hint">
+            TeazPlay does not collect or send any personal data, and mirrored content never leaves
+            your local network. The only connection to the internet is the update check, which
+            downloads release information from GitHub. You can turn it off above. See PRIVACY.md
+            in the TeazPlay repository for details.
+          </p>
+        </section>
+
+      </form>
+    </main>
+    <script type="module" src="/src/settings.ts"></script>
+  </body>
+</html>

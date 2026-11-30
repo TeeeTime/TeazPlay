@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TeazPlay",
+  "mainBinaryName": "teazplay",
+  "version": "../package.json",
+  "identifier": "app.teazplay.receiver",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "createUpdaterArtifacts": true,
+    "publisher": "TeazPlay contributors",
+    "copyright": "Copyright (C) TeazPlay contributors. Licensed under the GNU GPL v3.",
+    "category": "Video",
+    "shortDescription": "AirPlay screen-mirroring receiver for Windows",
+    "longDescription": "TeazPlay lets iPhone, iPad and Mac devices mirror their screen to this PC over AirPlay.",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "./windows/hooks.nsh",
+        "displayLanguageSelector": false
+      }
+    },
+    "resources": {
+      "third_party/ffmpeg/LICENSE.LGPLv2.1": "licenses/FFmpeg-LGPL-2.1.txt",
+      "third_party/ffmpeg/BUILD-INFO.txt": "licenses/FFmpeg-build-info.txt",
+      "vendor/playfair/LICENSE.md": "licenses/playfair-GPL-3.0.md"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhGRDM2RUE4QkZBRkM3NTUKUldSVng2Ky9xRzdUandXMWFScFRRS3RFT1R1ampkOWhxM1YyczRxV1ZhUlVPM01WNUNGSTY1SmkK",
+      "endpoints": [
+        "https://github.com/OWNER/TeazPlay/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

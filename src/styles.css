@@ -1,0 +1,279 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #1b1d22;
+  --muted: #5f6672;
+  --border: #dde1e7;
+  --accent: #4f46e5;
+  --accent-text: #ffffff;
+  --ok: #15803d;
+  --warn: #b45309;
+  --error: #b91c1c;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181c;
+    --panel: #212329;
+    --text: #e9eaee;
+    --muted: #9aa0ab;
+    --border: #343741;
+    --accent: #818cf8;
+    --accent-text: #111827;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --error: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Settings ---------- */
+
+.settings main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 20px 24px;
+}
+
+.settings header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.status {
+  margin: 0 0 16px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex: none;
+}
+
+.status.ok::before {
+  background: var(--ok);
+}
+.status.active::before {
+  background: var(--accent);
+}
+.status.error {
+  color: var(--error);
+}
+.status.error::before {
+  background: var(--error);
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+section h2 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+}
+
+label > input[type="text"],
+label > input[type="password"],
+label > select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+label.check,
+label.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+label.check input,
+label.radio input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin: 2px 0 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pending {
+  margin: -8px 0 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--warn) 15%, transparent);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.message.error {
+  color: var(--error);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Viewer ---------- */
+
+.viewer,
+.viewer body {
+  background: #000;
+  overflow: hidden;
+  height: 100%;
+}
+
+.viewer canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Frozen picture while the device is locked: grayed out so the message is readable. */
+.viewer canvas.dimmed {
+  filter: grayscale(1) brightness(0.35) blur(2px);
+  transition: filter 0.4s ease;
+}
+
+.viewer .overlay {
+  position: fixed;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #d6d8de;
+  text-align: center;
+  pointer-events: none;
+  font-size: 18px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.viewer .overlay small {
+  color: #8b909a;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #444;
+  border-top-color: #ddd;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Access code ---------- */
+
+.code body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 16px;
+}
+
+.code .digits {
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  font-variant-numeric: tabular-nums;
+  margin-right: -0.25em;
+}
+
+.code p {
+  margin: 0;
+  color: var(--muted);
+}

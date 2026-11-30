@@ -1,0 +1,123 @@
+name: Release
+
+# Push a version tag to publish a release, e.g.:
+#   git tag v0.2.0 && git push origin v0.2.0
+# Tags with a suffix (v1.0.0-beta.1) are published as pre-releases, which the in-app
+# updater ignores.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    with:
+      build-installer: false
+
+  release:
+    name: Build & publish
+    needs: ci
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - uses: ./.github/actions/setup-ffmpeg
+
+      - run: npm ci
+
+      - name: Check updater signing configuration
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "::error::Updater signing is not configured. Add the TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD secrets (see README)."
+            exit 1
+          fi
+
+      # The version comes from the tag, so package.json does not have to be bumped by hand.
+      - name: Set version from tag
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      # Points the updater at this repository's releases. The public key is committed in
+      # src-tauri/tauri.conf.json (plugins.updater.pubkey).
+      - name: Generate release config
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = { plugins: { updater: {
+              endpoints: [`https://github.com/${process.env.GITHUB_REPOSITORY}/releases/latest/download/latest.json`],
+            } } };
+            fs.writeFileSync("src-tauri/tauri.release.conf.json", JSON.stringify(cfg, null, 2));
+          '
+          echo "TAURI_EXTRA_ARGS=--config src-tauri/tauri.release.conf.json" >> "$GITHUB_ENV"
+
+      # ---------------------------------------------------------------------------------
+      # Optional: Authenticode signing via Azure Trusted Signing (currently unused).
+      # To enable it later:
+      #   1. Create a Trusted Signing account + certificate profile in Azure and an app
+      #      registration with the "Trusted Signing Certificate Profile Signer" role.
+      #   2. Add repository secrets AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, AZURE_TENANT_ID.
+      #   3. Add repository variables AZURE_SIGNING_ENDPOINT (e.g.
+      #      https://weu.codesigning.azure.net), AZURE_SIGNING_ACCOUNT, AZURE_SIGNING_PROFILE
+      #      and set AZURE_TRUSTED_SIGNING to "true".
+      # ---------------------------------------------------------------------------------
+      - name: Configure Azure Trusted Signing
+        if: ${{ vars.AZURE_TRUSTED_SIGNING == 'true' }}
+        shell: bash
+        env:
+          ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          cargo install trusted-signing-cli --locked
+          node -e '
+            const fs = require("fs");
+            const { ENDPOINT, ACCOUNT, PROFILE } = process.env;
+            const cmd = `trusted-signing-cli -e ${ENDPOINT} -a ${ACCOUNT} -c ${PROFILE} -d TeazPlay %1`;
+            fs.writeFileSync("src-tauri/tauri.azure-signing.conf.json",
+              JSON.stringify({ bundle: { windows: { signCommand: cmd } } }, null, 2));
+          '
+          echo "TAURI_EXTRA_ARGS=$TAURI_EXTRA_ARGS --config src-tauri/tauri.azure-signing.conf.json" >> "$GITHUB_ENV"
+
+      - name: Build and publish release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # Only used when Azure Trusted Signing is enabled.
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: TeazPlay ${{ env.VERSION }}
+          releaseBody: |
+            Download **TeazPlay_${{ env.VERSION }}_x64-setup.exe** below and run it.
+            Existing installations will offer this update automatically.
+          releaseDraft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          includeUpdaterJson: true
+          updaterJsonPreferNsis: true
+          args: --bundles nsis ${{ env.TAURI_EXTRA_ARGS }}

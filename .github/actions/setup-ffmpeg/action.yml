@@ -1,0 +1,18 @@
+name: Set up FFmpeg
+description: >
+  Restores (or builds and caches) the minimal static FFmpeg used for audio decoding.
+  Requires the repository to be checked out. Uses the runner's MSYS2 and Visual Studio.
+runs:
+  using: composite
+  steps:
+    - name: Cache FFmpeg
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: src-tauri/third_party/ffmpeg
+        key: ffmpeg-${{ runner.os }}-${{ hashFiles('scripts/build-ffmpeg.sh', 'scripts/build-ffmpeg.ps1') }}
+
+    - name: Build FFmpeg
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: pwsh
+      run: ./scripts/build-ffmpeg.ps1

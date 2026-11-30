@@ -1,0 +1,21 @@
+{
+  "name": "teazplay",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "~2.12.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "~2.12.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}
