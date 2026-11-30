@@ -162,6 +162,9 @@ async fn disconnect_active(app: &AppHandle) {
     }
 }
 
+/// Width of the settings window, which can only be resized vertically.
+const SETTINGS_WIDTH: f64 = 560.0;
+
 pub fn show_settings(app: &AppHandle) {
     if let Some(w) = app.get_webview_window(SETTINGS_LABEL) {
         let _ = w.unminimize();
@@ -172,8 +175,11 @@ pub fn show_settings(app: &AppHandle) {
     let result =
         WebviewWindowBuilder::new(app, SETTINGS_LABEL, WebviewUrl::App("settings.html".into()))
             .title("TeazPlay Settings")
-            .inner_size(560.0, 760.0)
-            .min_inner_size(420.0, 480.0)
+            .inner_size(SETTINGS_WIDTH, 760.0)
+            // Fixed width, resizable height only. Maximizing would stretch it, so it's off.
+            .min_inner_size(SETTINGS_WIDTH, 480.0)
+            .max_inner_size(SETTINGS_WIDTH, 10_000.0)
+            .maximizable(false)
             .theme(Some(tauri::Theme::Dark))
             .background_color(tauri::window::Color(0x15, 0x17, 0x1c, 255))
             .center()
