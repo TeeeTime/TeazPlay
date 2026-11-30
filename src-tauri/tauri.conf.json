@@ -44,7 +44,10 @@
         "installMode": "currentUser",
         "installerIcon": "icons/icon.ico",
         "installerHooks": "./windows/hooks.nsh",
-        "displayLanguageSelector": false
+        "displayLanguageSelector": false,
+        "headerImage": "windows/installer-header.bmp",
+        "sidebarImage": "windows/installer-sidebar.bmp",
+        "uninstallerHeaderImage": "windows/installer-header.bmp"
       }
     },
     "resources": {

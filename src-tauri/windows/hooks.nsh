@@ -6,6 +6,9 @@
 !include nsDialogs.nsh
 !include LogicLib.nsh
 
+; Header image (tauri.conf.json: headerImage) on the right, page titles on the left.
+!define MUI_HEADERIMAGE_RIGHT
+
 !define TEAZPLAY_FW_RULE "TeazPlay AirPlay Receiver"
 !define TEAZPLAY_RUN_KEY "Software\Microsoft\Windows\CurrentVersion\Run"
 
