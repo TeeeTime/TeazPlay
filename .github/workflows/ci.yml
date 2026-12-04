@@ -90,7 +90,7 @@ jobs:
       - name: Build NSIS installer
         run: npm run tauri build -- --bundles nsis --config src-tauri/tauri.ci.conf.json
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: TeazPlay-setup-${{ github.sha }}
           path: src-tauri/target/release/bundle/nsis/*-setup.exe
