@@ -101,7 +101,7 @@ jobs:
           echo "TAURI_EXTRA_ARGS=$TAURI_EXTRA_ARGS --config src-tauri/tauri.azure-signing.conf.json" >> "$GITHUB_ENV"
 
       - name: Build and publish release
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
